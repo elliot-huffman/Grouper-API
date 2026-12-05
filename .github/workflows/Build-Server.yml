@@ -39,7 +39,7 @@ jobs:
 
             # Ensure that the correct version of Node.JS is installed for the project.
             - name: Install Node.JS
-              uses: actions/setup-node@v6
+              uses: actions/setup-node@v7
               with:
                   node-version: 24
 
