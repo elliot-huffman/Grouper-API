@@ -1,0 +1,65 @@
+{
+    "name": "grouper-api",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Business logic for the grouper event management app.",
+    "keywords": [
+        "event",
+        "management",
+        "api"
+    ],
+    "homepage": "https://github.com/elliot-huffman/Grouper-API#readme",
+    "bugs": {
+        "url": "https://github.com/elliot-huffman/Grouper-API/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/elliot-huffman/Grouper-API.git"
+    },
+    "license": "Custom",
+    "author": {
+        "email": "elliot@huffman.me",
+        "name": "Elliot Huffman",
+        "url": "https://elliot.huffman.me"
+    },
+    "type": "module",
+    "main": "bin/index.js",
+    "scripts": {
+        "build:Dev": "tsc",
+        "build:Prod": "tsc --sourceMap false",
+        "lint": "eslint --max-warnings 0",
+        "test:Unit": "echo \"No unit tests yet!\"",
+        "test:Integration": "echo \"No integration tests yet!\"",
+        "prepare": "ts-patch install"
+    },
+    "packageManager": "npm@12.2.3",
+    "devEngines": {
+        "runtime": {
+            "name": "node",
+            "version": ">=26.14.0",
+            "onFail": "error"
+        },
+        "packageManager": {
+            "name": "npm",
+            "onFail": "error"
+        }
+    },
+    "devDependencies": {
+        "@software-hardware-integration-lab/development-utilities": "~3.0.0",
+        "@types/compression": "~1.8.1",
+        "@types/express": "~5.0.6",
+        "@types/jws": "~3.2.11",
+        "@types/node": "~26.6.11",
+        "typescript": "~6.0.3"
+    },
+    "dependencies": {
+        "@azure/storage-blob": "^12.34.0",
+        "@elliot-labs/authentication-engine": "^2.1.0",
+        "@typia/utils": "~12.1.1",
+        "compression": "~1.8.2",
+        "express": "~5.3.0",
+        "jws": "~4.0.1",
+        "ts-patch": "~4.0.1",
+        "typia": "~12.1.1"
+    }
+}

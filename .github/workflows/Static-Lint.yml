@@ -1,0 +1,50 @@
+# Human friendly display name of the workflow.
+name: Static Analysis - Lint
+
+# Execution triggers for the workflow.
+on:
+    # Allows you to run this workflow manually from the Actions tab
+    workflow_dispatch:
+
+    # Allow this workflow to be called from another workflow
+    workflow_call:
+
+    # Run the unit tests on every change
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main, public]
+
+# Least permissions required for the workflow to run.
+permissions:
+    contents: read
+
+# Set of isolated execution environments.
+jobs:
+    # Ensure that the code conforms to the project's linting rules.
+    lint:
+        # Human friendly display name of the job
+        name: Lint Source Code
+
+        # Operating system that should host the job.
+        runs-on: ubuntu-latest
+
+        # Set of steps to take to perform the job.
+        steps:
+            # Clones the source code to the workspace root
+            - name: Clone Repo
+              uses: actions/checkout@v6
+
+            # Ensure that the correct version of Node.JS is installed for the project.
+            - name: Install Node.JS
+              uses: actions/setup-node@v6
+              with:
+                  node-version: 24
+
+            # Install the dependencies required to run the linting process.
+            - name: Install Dependencies
+              run: npm install
+
+            # Run the linting process to check for code style and quality issues.
+            - name: Run Lint
+              run: npm run lint

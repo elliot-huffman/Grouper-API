@@ -1,0 +1,78 @@
+# Human friendly display name of the workflow.
+name: Build - Server
+
+# Execution triggers for the workflow.
+on:
+    # Allows you to run this workflow manually from the Actions tab
+    workflow_dispatch:
+
+    # Allow this workflow to be called from another workflow
+    workflow_call:
+
+    # Run the unit tests on every change
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main, public]
+
+# Least permissions required for the workflow to run.
+permissions:
+    attestations: write
+    contents: read
+    id-token: write
+
+# Set of isolated execution environments.
+jobs:
+    # Ensure that the code conforms to the project's linting rules.
+    build:
+        # Human friendly display name of the job
+        name: Build
+
+        # Operating system that should host the job.
+        runs-on: ubuntu-latest
+
+        # Set of steps to take to perform the job.
+        steps:
+            # Clones the source code to the workspace root
+            - name: Clone Repo
+              uses: actions/checkout@v6
+
+            # Ensure that the correct version of Node.JS is installed for the project.
+            - name: Install Node.JS
+              uses: actions/setup-node@v6
+              with:
+                  node-version: 24
+
+            # Install the dependencies required to run the build process.
+            - name: Install Development Dependencies
+              run: npm install
+
+            # Run the build process to compile the application.
+            - name: Build App
+              run: npm run build:Prod
+
+            # Remove the compiled test files as they are not needed to run the application in production.
+            - name: Remove Test Files
+              run: rm -R -f ./bin/test
+
+            # Remove all the dependencies except for the ones needed to run the application in production.
+            - name: Install Production Dependencies
+              run: npm install --omit=dev
+
+            # Zip up the built files.
+            - name: ZIP Output
+              run: zip -r -9 server-only.zip bin/ node_modules/ package.json
+
+            # Create attestation to reduce risk of tamper and to achieve SLSA level 3
+            # - name: Attest Artifact
+            #   uses: actions/attest@v4
+            #   with:
+            #     subject-path: server-only.zip
+
+            # Upload the zipped files as an artifact of the workflow.
+            - name: Upload Build Artifact
+              uses: actions/upload-artifact@v7
+              with:
+                  name: Server-Only
+                  path: server-only.zip
+                  if-no-files-found: error
