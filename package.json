@@ -50,7 +50,7 @@
         "@types/express": "~5.0.6",
         "@types/jws": "~3.2.11",
         "@types/node": "~26.6.11",
-        "typescript": "~6.0.3"
+        "typescript": "~7.0.2"
     },
     "dependencies": {
         "@azure/storage-blob": "^12.34.0",
